@@ -1,47 +1,24 @@
-import About from "./About/About";
-import Achievements from "./About/Achievements/Achievements";
-import Admissions from "./About/Admissions/Admissions";
-import Chairman from "./About/Chairman/Chairman";
-import Infrastructure from "./About/Infrastructure/Infrastructure";
-import PresidentCEO from "./About/PresidentCEO/PresidentCEO";
-import WhyUs from "./About/WhyUs/WhyUs";
-import Academics from "./Academics/Academics";
-import HandsOnMethod from "./Academics/HandsOnMethod/HandsOnMethod";
-import IndividualAttention from "./Academics/IndividualAttention/IndividualAttention";
-import InnovationEdu from "./Academics/InnovationEdu/InnovationEdu";
-import SportsGames from "./Academics/SportsGames/SportsGames";
-import Blogs from "./Blogs/Blogs";
-import SingleBlog from "./Blogs/SingleBlog/SingleBlog";
-import ECalender from "./ECalender/ECalender";
-import LittleChamps from "./LittleChamps/LittleChamps";
-import Mdp from "./Mdp/Mdp";
-import PhotoGallery from "./PhotoGallery/PhotoGallery";
-import Results from "./Results/Results";
-import TC from "./TC/TC";
-import Test from "./Test/Test";
-import VideoGallery from "./VideoGallery/VideoGallery";
-
-export {
-  Test,
-  About,
-  Achievements,
-  Admissions,
-  Chairman,
-  Infrastructure,
-  PresidentCEO,
-  WhyUs,
-  Academics,
-  HandsOnMethod,
-  IndividualAttention,
-  InnovationEdu,
-  SportsGames,
-  LittleChamps,
-  ECalender,
-  Blogs,
-  SingleBlog,
-  TC,
-  PhotoGallery,
-  VideoGallery,
-  Results,
-  Mdp,
-};
+export { default as About } from "./About/About";
+export { default as Achievements } from "./About/Achievements/Achievements";
+export { default as Admissions } from "./About/Admissions/Admissions";
+export { default as Chairman } from "./About/Chairman/Chairman";
+export { default as Infrastructure } from "./About/Infrastructure/Infrastructure";
+export { default as OurTeams } from "./About/OurTeams/OurTeams";
+export { default as PresidentCEO } from "./About/PresidentCEO/PresidentCEO";
+export { default as WhyUs } from "./About/WhyUs/WhyUs";
+export { default as Academics } from "./Academics/Academics";
+export { default as HandsOnMethod } from "./Academics/HandsOnMethod/HandsOnMethod";
+export { default as IndividualAttention } from "./Academics/IndividualAttention/IndividualAttention";
+export { default as InnovationEdu } from "./Academics/InnovationEdu/InnovationEdu";
+export { default as SportsGames } from "./Academics/SportsGames/SportsGames";
+export { default as Blogs } from "./Blogs/Blogs";
+export { default as SingleBlog } from "./Blogs/SingleBlog/SingleBlog";
+export { default as ECalender } from "./ECalender/ECalender";
+export { default as Home } from "./Home/Home";
+export { default as LittleChamps } from "./LittleChamps/LittleChamps";
+export { default as Mdp } from "./Mdp/Mdp";
+export { default as NotFound } from "./NotFound/NotFound";
+export { default as PhotoGallery } from "./PhotoGallery/PhotoGallery";
+export { default as Results } from "./Results/Results";
+export { default as TC } from "./TC/TC";
+export { default as VideoGallery } from "./VideoGallery/VideoGallery";

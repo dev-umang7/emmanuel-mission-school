@@ -1,31 +1,27 @@
-.SingleBlog {
-  color: black;
-  padding-inline: 1rem;
-
-  img {
-    width: 100% !important;
-    height: auto !important;
+.article {
+  .site-wrap {
+    max-width: 58rem;
   }
 
-  @media only screen and (max-width: 600px) {
+  &__cover {
+    width: 100%;
+    height: auto;
+    margin-bottom: 3rem;
+    border-radius: var(--radius);
   }
-}
 
-table {
+  .prose {
+    max-width: 44rem;
+    font-size: 1.125rem;
 
-  
-}
+    figure,
+    hr {
+      margin-block: 2rem;
+    }
 
-td {
-  padding: 0.6rem;
-  padding-inline: 1rem;
-  width: 40%;
-}
-
-tbody tr:nth-child(odd) {
-  background-color: #eeeeee;
-}
-tbody tr:nth-child(1) {
-  background-color: #eeeeee;
-  text-align: center;
+    hr {
+      border: 0;
+      border-top: 1px solid rgba(28, 30, 80, 0.2);
+    }
+  }
 }

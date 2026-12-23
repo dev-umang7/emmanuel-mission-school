@@ -1,187 +1,87 @@
-import React from "react";
-import "./IndividualAttention.scss";
-import { PageTitle } from "../../../components/ui";
-import { Base } from "../../../Templates";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
-import { Box } from "@mui/material";
-import {
-  grad_img1,
-  grad_img2,
-  IA_card21,
-  IA_card22,
-  IA_card23,
-  IA_role,
-} from "../../../assets";
+import Page from "../../../components/site/Page";
+import PhotoWall from "../../../components/site/PhotoWall";
+import Split from "../../../components/site/Split";
+import cadets from "../../../assets/home/cadets.webp";
+import writing from "../../../assets/home/class.webp";
+import computers from "../../../assets/site/computers.webp";
+import dancer from "../../../assets/site/dancer.webp";
+import straw from "../../../assets/site/straw.webp";
+import symbols from "../../../assets/site/symbols.webp";
+import yoga from "../../../assets/site/yoga.webp";
 
-const IndividualAttention = () => {
-  return (
-    <>
-      <Base>
-        <PageTitle title={"INDIVIDUAL ATTENTION"} />
-        <Box>
-          <Container maxWidth="lg">
-            <div className="IndividualAttention">
-              <div className="IndividualAttention__role">
-                <div className="title-box">ROLE OF ‘INDIVIDUAL ATTENTION’</div>
-                <div className="IndividualAttention__content">
-                  <img src={IA_role} alt="" className="w100 image" />
-                  <p className="content">
-                    &nbsp;Role of &lsquo;Individual Attention&rsquo;&nbsp; This
-                    title might sound very conflicting because, for ages, this
-                    practice has scarcely been followed, be it
-                    during&nbsp;Gurukul Times&nbsp;or any other time of
-                    imparting education because of its very deep and detailed
-                    observation. But World has always
-                    witnessed&nbsp;&lsquo;Exceptional cases&rsquo;.&nbsp;Let us
-                    go back and focus on the&nbsp;learning of the Pandavas. Five
-                    Pandavas, all Supreme&nbsp;Masters in their Warfare
-                    Technique&nbsp;and in the use of their weapons. To date they
-                    are examples and will continue as long as humanity will be
-                    on this planet, not to forget their&nbsp;Guru Dronacharya,
-                    he could have trained all in one art, but he realized the
-                    potential of all in different spheres and hence tutored them
-                    accordingly.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </Box>
+const PHOTOS = [
+  { src: symbols, alt: "A student presenting a model of national symbols" },
+  { src: yoga, alt: "Students doing yoga on the school lawn" },
+  { src: cadets, alt: "NCC cadets standing in a line" },
+];
 
-        <div className="IndividualAttention_card">
-          <Box sx={{ flexGrow: 1, paddingY: 2 }}>
-            <Grid container spacing={2}>
-              {/* First Column */}
-              <Grid item xs={4} sm={4}>
-                <Box
-                  component="img"
-                  src={IA_card23}
-                  alt="Activity 1"
-                  sx={{
-                    width: "100%",
-                    height: "auto",
-                  }}
-                />
-              </Grid>
-              {/* Second Column */}
-              <Grid item xs={4} sm={4}>
-                <Box
-                  component="img"
-                  src={IA_card22}
-                  alt="Activity 2"
-                  sx={{
-                    width: "100%",
-                    height: "auto",
-                  }}
-                />
-              </Grid>
-              {/* Third Column */}
-              <Grid item xs={4} sm={4}>
-                <Box
-                  component="img"
-                  src={IA_card21}
-                  alt="Activity 3"
-                  sx={{
-                    width: "100%",
-                    height: "auto",
-                  }}
-                />
-              </Grid>
-            </Grid>
-          </Box>
+const IndividualAttention = () => (
+  <Page
+    title="Individual attention"
+    lede="Two teachers in a class, watching how each child responds, and teaching accordingly."
+    photo={writing}
+    photoAlt="A student writing at a desk in a full classroom"
+  >
+    <section className="band">
+      <div className="site-wrap">
+        <Split img={computers} alt="A teacher helping students in the computer lab">
+          <h2 className="site-h2">Five brothers, five talents</h2>
+          <p>
+            Think of the Pandavas. All five were supreme masters of warfare, and each in a different
+            weapon. Their guru, Dronacharya, could have trained them all in one art. Instead he saw
+            the potential in each of them and taught them accordingly.
+          </p>
+          <p>
+            Attention that detailed has always been rare in education. At Emmanuel we try to recreate
+            it.
+          </p>
+        </Split>
+      </div>
+    </section>
+
+    <section className="band" data-tint="sky">
+      <div className="site-wrap">
+        <div className="band__head">
+          <h2 className="site-h2">Plenty of chances to shine</h2>
+          <p className="site-lede">
+            Sports, NCC, dramatics, music and talent hunts all give a child somewhere to begin. We
+            watch for the talent that shows itself, then guide it, protect it from distraction, and
+            see it grow into devotion and skill.
+          </p>
         </div>
+        <PhotoWall photos={PHOTOS} columns={3} whole />
+      </div>
+    </section>
 
-        <div className="IndividualAttention_description">
-          <Box sx={{ paddingBlock: 6 }}>
-            <Container maxWidth="lg">
-              <p>
-                Today we at Emmanuel are on the same footing, trying to recreate
-                the same examples with our young bundle of overflowing energies,
-                i.e., the children. We give them ample opportunities like
-                Sports, NCC, Dramatics, various talent hunt competitions, Music
-                classes to name a few, then gradually and steadily we observe
-                the innate talents and then our Expertise takes over, they prune
-                them, guide them, protect them from the weeds, i.e.,
-                distractions, so that slowly and gradually they participate and
-                win, they become more devoted and sincere. Every step takes them
-                closer to Perfection.
-              </p>
-            </Container>
-          </Box>
-        </div>
-
-        <div className="gradient-card-section ">
-          <div className=" gradient-one">
-            <Box sx={{ paddingBlock: 6 }}>
-              <div className="gradient-card">
-                <div className="text-content">
-                  <p>
-                    Role of <b>&lsquo;Individual Attention&rsquo;</b> Even in
-                    Academics, we at Emmanuel have developed a very varied
-                    system of Imparting Education. First, we introduce a topic
-                    and observe the reaction of the children, because we have
-                    two teachers in a class, we gradually observe the Body
-                    language and Inertia of the child, and accordingly, we
-                    handle them. Not to forget Einstein, &lsquo;The Great
-                    Mathematician&rsquo; he was not interested in studying all
-                    the subjects in school, so he left the school to pursue his
-                    driving force.
-                  </p>
-                </div>
-                <div className="image-container">
-                  <img
-                    src={grad_img1}
-                    alt="Student activity image"
-                    className="w100"
-                  />
-                </div>
-              </div>
-            </Box>
-          </div>
-
-          <div className=" gradient-two">
-            <Box sx={{ paddingBlock: 6 }}>
-              <div className="gradient-card">
-                <div className="image-container">
-                  <img
-                    src={grad_img2}
-                    alt="Student activity image"
-                    className="w100"
-                  />
-                </div>
-                <div className="text-content">
-                  <p>
-                    Today Emmanuel stands as An Oak Tree, with its numerous
-                    branches across the Globe, it is only possible with
-                    Remarkable and continuous contribution in the field of the
-                    overall development of the child. Moreover, Emmanuel
-                    Talwandi has a very rich legacy, its old students are doing
-                    wonderfully well in many spheres of life.
-                  </p>
-                  <p>
-                    To name a few…..Major Vibhor Joshi, Shellef George, and many
-                    more.
-                  </p>
-                  <p>
-                    Always remember each child has the potential to reach the
-                    sky, only what is needed is a proper mold (i.e) school,
-                    nurtured by experienced hands (teachers) and protected by
-                    discipline to be finally laden with fruits of Humanity,
-                    Goodness, and Humility.
-                  </p>
-                  <p>
-                    We Wish and Pray, Let our Efforts at Emmanuel continue to
-                    receive God&rsquo;s Blessing.
-                  </p>
-                </div>
-              </div>
-            </Box>
-          </div>
-        </div>
-      </Base>
-    </>
-  );
-};
+    <section className="band">
+      <div className="site-wrap">
+        <Split img={straw} alt="A student making art with a straw and paint" flip>
+          <h2 className="site-h2">In the classroom too</h2>
+          <p>
+            We introduce a topic and then observe how the children react. With two teachers in a
+            class, we can read each child’s body language and pace, and respond to it.
+          </p>
+          <p>
+            Even Einstein wasn’t interested in every subject at school. He left to follow the one
+            that drove him.
+          </p>
+        </Split>
+        <Split img={dancer} alt="A student on stage in a golden winged costume" shape="tall">
+          <h2 className="site-h2">Where it leads</h2>
+          <p>
+            Emmanuel today is like an oak tree with many branches, and our school in Talwandi has a
+            rich legacy. Our former students are doing wonderfully well in many spheres of life,
+            Major Vibhor Joshi and Shellef George among them.
+          </p>
+          <p>
+            Every child has the potential to reach the sky. What they need is the right school,
+            experienced teachers and the protection of discipline, to grow in humanity, goodness and
+            humility.
+          </p>
+        </Split>
+      </div>
+    </section>
+  </Page>
+);
 
 export default IndividualAttention;

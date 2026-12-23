@@ -1,6 +1,37 @@
-.PhotoGallery {
-  color: black;
+.albums {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 
-  @media only screen and (max-width: 600px) {
+  button {
+    flex: none;
+    min-height: 2.9rem;
+    padding: 0.3rem 1.25rem;
+    border: 1.5px solid #b9c6e0;
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+
+    &:hover {
+      border-color: var(--indigo);
+    }
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: var(--white);
+    }
   }
 }

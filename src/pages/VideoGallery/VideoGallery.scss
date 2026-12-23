@@ -1,9 +1,13 @@
+.videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(1.25rem, 2.5vw, 2.25rem);
 
-.VideoGallery{
-  color: black;
+  > :first-child {
+    grid-column: 1 / -1;
+  }
 
-   @media only screen and (max-width: 600px) {
-   
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-  

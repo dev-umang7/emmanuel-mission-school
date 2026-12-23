@@ -1,57 +1,86 @@
-.lc_bg_red {
-  background-color: rgba(216, 91, 60, 1);
-}
-.lc_bg_cream {
-  background-color: rgba(255, 247, 234, 1);
-}
+// Little Champs wears its own uniform colours: orange and leaf green.
+.lc {
+  --lc-orange: #f2643d;
+  --lc-green: #2f7d3b;
 
-
-.title_cream {
-  background-color: #FFF7EA;
-}
-
-.LittleChamps {
-  color: black;
-  @media only screen and (max-width: 600px) {
+  .site-h2 {
+    color: #c23f1b;
   }
 }
 
-.LC_About {
-  &-content {
-    background-color: rgba(216, 91, 60, 1);
-    color: white;
+.lc-intro {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  text-align: center;
+
+  img {
+    width: min(100%, 40rem);
+    height: auto;
+    margin-bottom: 1rem;
   }
 }
 
-.LC_Academics {
-  padding-block: 6rem;
-}
-
-.LC_title {
-  font-size: 2rem;
-}
-
-.LC_Calender-title {
-  padding: 0.8rem;
-  color: rgb(255, 255, 255);
-  margin-bottom: 3rem;
-}
-
-.yt_video-full{
+.lc-circle img,
+.lc-building img {
   width: 100%;
-  min-height: 40rem;
+  height: clamp(18rem, 50vw, 46rem);
+  object-fit: cover;
 }
 
-.whiteblur {
-  bottom: .2%;
+.lc-beliefs {
+  background: var(--lc-green);
+  color: var(--white);
+  overflow: hidden;
+
+  > div {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(3.25rem, 7vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  li {
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.25;
+
+    &:first-child {
+      padding-top: 0.5rem;
+    }
+  }
+
+  img {
+    position: absolute;
+    left: clamp(1rem, 5vw, 5rem);
+    bottom: -1.5rem;
+    width: clamp(10rem, 19vw, 17rem);
+    height: auto;
+  }
+
+  @media (max-width: 860px) {
+    > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    img {
+      display: none;
+    }
+  }
+}
+
+.lc-video {
   width: 100%;
-  height: 10rem;
-  background-image: linear-gradient(to bottom, #ffffff00, #ffffff);
-}
-
-
-.lc_sun{
-  width: 10rem;
-  bottom: -3rem;
-  right: 0;
+  margin-top: 0.75rem;
 }

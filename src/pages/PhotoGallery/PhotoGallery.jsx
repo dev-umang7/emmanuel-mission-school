@@ -1,218 +1,66 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./PhotoGallery.scss";
-import { Base } from "../../Templates";
-import { GallerySlider, PageTitle } from "../../components/ui";
-import Lightbox from "../../components/ui/Lightbox/Lightbox";
-import Container from "@mui/material/Container";
+import { fetchGallery, GALLERY } from "../../api/content";
+import Page from "../../components/site/Page";
+import PhotoWall from "../../components/site/PhotoWall";
+import useRemote from "../../components/site/useRemote";
+import { ALBUMS } from "../../content/photos";
+
+const loadAcademics = () => fetchGallery(GALLERY.academics);
+const loadCulture = () => fetchGallery(GALLERY.culture);
+const loadLittleChamps = () => fetchGallery(GALLERY.littleChamps);
 
 const PhotoGallery = () => {
-  const [gallery, setGallery] = useState({
-    cultural: [],
-    academic: [],
-    littleChamps: [],
-  });
+  const academics = useRemote(loadAcademics, ALBUMS.academics);
+  const culture = useRemote(loadCulture, ALBUMS.culture);
+  const littleChamps = useRemote(loadLittleChamps, ALBUMS.littleChamps);
+  const [album, setAlbum] = useState("all");
 
-  const [culturalCurr, setCulturalCurr] = useState(1);
-  const [academicCurr, setAcademicCurr] = useState(1);
-  const [littleChampsCurr, setlittleChampsCurr] = useState(1);
-
-  const onBackClickCul = () => {
-    if (culturalCurr === 0) {
-      return;
-    } else {
-      setCulturalCurr((prev) => prev - 1);
-    }
-  };
-
-  const onBackClickAca = () => {
-    if (academicCurr === 0) {
-      return;
-    } else {
-      setAcademicCurr((prev) => prev - 1);
-    }
-  };
-  const onBackClickLil = () => {
-    if (littleChampsCurr === 0) {
-      return;
-    } else {
-      setlittleChampsCurr((prev) => prev - 1);
-    }
-  };
-
-  // ********************************************************
-  const onForwardClickCul = () => {
-    if (culturalCurr === gallery.cultural.length - 1) {
-      return;
-    } else {
-      setCulturalCurr((prev) => prev + 1);
-    }
-  };
-  const onForwardClickAca = () => {
-    if (academicCurr === gallery.academic.length - 1) {
-      return;
-    } else {
-      setAcademicCurr((prev) => prev + 1);
-    }
-  };
-
-  const onForwardClickLil = () => {
-    if (littleChampsCurr === gallery.littleChamps.length - 1) {
-      return;
-    } else {
-      setlittleChampsCurr((prev) => prev + 1);
-    }
-  };
-
-  const fetchitt = async () => {
-    try {
-      // Step 1: Fetch the main API
-      let fetchNew = await fetch(
-        "https://ebe.emmanuelmissionschool.org/index.php/wp-json/wp/v2/spotlight?_embed"
-      );
-      let allSpotlight = await fetchNew.json();
-
-      // Filter Culture Events
-      let filterOut_culture = await allSpotlight.filter(
-        (item) => item.id === 1000735
-      )[0].acf.spotlight;
-
-      let filterOut_academics = await allSpotlight.filter(
-        (item) => item.id === 1000734
-      )[0].acf.spotlight;
-
-      let filterOut_littlechamps = await allSpotlight.filter(
-        (item) => item.id === 1000730
-      )[0].acf.spotlight;
-
-      console.log("f_c", filterOut_culture);
-
-      // ****************************************************************************
-
-      // Step 2: Fetch all "details_url" in parallel
-      let culturePromises = await Promise.all(
-        filterOut_culture.map((imgid) =>
-          fetch(
-            `https://ebe.emmanuelmissionschool.org/wp-json/wp/v2/media/${imgid}`
-          )
-            .then((res) => res.json())
-            .then((item) => item.source_url)
-        )
-      );
-      // Step 2: Fetch all "details_url" in parallel
-      let academicsPromises = await Promise.all(
-        filterOut_academics.map((imgid) =>
-          fetch(
-            `https://ebe.emmanuelmissionschool.org/wp-json/wp/v2/media/${imgid}`
-          )
-            .then((res) => res.json())
-            .then((item) => item.source_url)
-        )
-      );
-      // Step 2: Fetch all "details_url" in parallel
-      let littlechampsPromises = await Promise.all(
-        filterOut_littlechamps.map((imgid) =>
-          fetch(
-            `https://ebe.emmanuelmissionschool.org/wp-json/wp/v2/media/${imgid}`
-          )
-            .then((res) => res.json())
-            .then((item) => item.source_url)
-        )
-      );
-
-      // Step 3: Wait for all detail fetches to complete
-      // let details = await Promise.all(culturePromises);
-
-      setGallery({
-        cultural: culturePromises,
-        academic: academicsPromises,
-        littleChamps: littlechampsPromises,
-      });
-
-      // console.log("d_c", culturePromises);
-      // console.log("d_a", academicsPromises);
-      // console.log("d_l", littlechampsPromises);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchitt();
-  }, []);
-
-  console.log(gallery);
+  const albums = [
+    { id: "academics", title: "Learning", photos: academics },
+    { id: "culture", title: "Culture and events", photos: culture },
+    { id: "sports", title: "Sports and NCC", photos: ALBUMS.sports },
+    { id: "littleChamps", title: "Little Champs", photos: littleChamps },
+  ];
+  // "All" mixes the albums, so the wall doesn't read as four blocks.
+  const longest = Math.max(...albums.map((item) => item.photos.length));
+  const all = Array.from({ length: longest }, (_, i) => albums.map((item) => item.photos[i]))
+    .flat()
+    .concat(ALBUMS.campus)
+    .filter(Boolean);
+  const photos = album === "all" ? all : albums.find((item) => item.id === album).photos;
 
   return (
-    <Base>
-      <PageTitle title={"PHOTO GALLERY"} />
-
-      <div className="spacer"></div>
-
-      <div className="photogallery">
-        <Container maxWidth="xl">
-          <GallerySlider
-            title={"ACADEMIC ACTIVITIES & AWARDS"}
-            imgs={gallery.academic}
-            currindex={academicCurr}
-            back={onBackClickAca}
-            forward={onForwardClickAca}
-          />
-          <div className="spacer"></div>
-          <GallerySlider
-            title={"CULTURAL EVENTS"}
-            imgs={gallery.cultural}
-            currindex={culturalCurr}
-            back={onBackClickCul}
-            forward={onForwardClickCul}
-            rest={"gallery_bg_blue"}
-          />
-          <div className="spacer"></div>
-          <GallerySlider
-            title={"LITTLE CHAMPS"}
-            imgs={gallery.littleChamps}
-            currindex={littleChampsCurr}
-            back={onBackClickLil}
-            forward={onForwardClickLil}
-            rest={"gallery_bg_orange"}
-          />
-        </Container>
-      </div>
-    </Base>
+    <Page
+      title="Photo gallery"
+      lede="Assemblies, experiments, tournaments and tricycles. Choose an album, or open any photo to look closer."
+      sky="dusk"
+    >
+      <section className="band">
+        <div className="site-wrap">
+          <div className="albums" role="group" aria-label="Albums">
+            {[{ id: "all", title: "All photos" }, ...albums].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={album === item.id}
+                onClick={() => setAlbum(item.id)}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+          <PhotoWall key={album} photos={photos} />
+          <p className="band__foot">
+            <Link to="/about/infrastructure" className="site-link">
+              Take the campus photo tour
+            </Link>
+          </p>
+        </div>
+      </section>
+    </Page>
   );
 };
 
 export default PhotoGallery;
-// const fetchit = async () => {
-//   try {
-//     let fetchNew = await fetch(
-//       "https://ebe.emmanuelmissionschool.org/index.php/wp-json/wp/v2/spotlight?_embed"
-//     );
-//     let data = await fetchNew.json();
-
-//     let academicImg = data[1]._embedded["acf:attachment"].map(
-//       (item) => item.source_url
-//     );
-//     let culturalImg = data[2]._embedded["acf:attachment"].map(
-//       (item) => item.source_url
-//     );
-//     let littleChamps = data[3]._embedded["acf:attachment"].map(
-//       (item) => item.source_url
-//     );
-
-//     setGallery({
-//       cultural: culturalImg,
-//       academic: academicImg,
-//       littleChamps: littleChamps,
-//     });
-
-//     console.log(data);
-//   } catch (error) {
-//     console.log(error);
-//   }
-// };
-
-// useEffect(() => {
-//   fetchit();
-// }, []);
-
-// ********************************************

@@ -1,121 +1,225 @@
-.Infrastructure {
-  color: black;
+.figures {
+  background: var(--field);
+  color: var(--white);
 
-  &_box {
-    margin-block: 6.5rem;
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+    margin-block: 0;
+    padding-block: 2.25rem;
+  }
 
-    &-content {
-      overflow: hidden;
-      // border-radius: 0 20px 0 20px;
+  dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1.1;
+  }
 
-      img {
-        width: 50%;
+  dl > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 640px) {
+    dt {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    dl {
+      gap: 1rem;
+    }
+  }
+}
+
+.walk {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
+
+  &__nav {
+    position: sticky;
+    top: 8.5rem;
+    align-self: start;
+
+    ul {
+      position: relative;
+      padding-left: 1.75rem;
+
+      // The path, and the walker on it.
+      &::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 1.4rem;
+        bottom: 1.4rem;
+        border-left: 2px dotted #9db4d6;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.05rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--marigold);
+        transform: translateY(calc(var(--stop) * 2.8rem));
+        transition: transform 400ms var(--ease-in-out);
       }
     }
 
-    &-text {
-      padding: 2rem !important;
+    a {
+      display: flex;
+      align-items: center;
+      height: 2.8rem;
+      font-weight: 400;
+      transition: color 200ms ease;
+
+      &:hover {
+        color: var(--blue);
+      }
+
+      &[aria-current] {
+        color: var(--indigo);
+        font-weight: 500;
+      }
     }
   }
 
-  .title_right {
-    width: 46%;
-    padding: 0rem 1rem;
-    font-size: 1.6rem;
-    background-image: url("../../../assets/infra_title_bod.svg");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    top: -5rem;
-    z-index: -10;
+  &__stops {
+    display: grid;
+    gap: clamp(4.5rem, 9vw, 8rem);
+  }
+}
 
-    right: 0;
-    transform: scaleX(-1);
-    text-align: end;
+.stop {
+  scroll-margin-top: 7rem;
 
-    h4 {
-      transform: scaleX(-1);
+  &__photos {
+    display: grid;
+    gap: 0.75rem;
+    height: clamp(17rem, 42vw, 36rem);
+
+    &[data-count="2"] {
+      grid-template-columns: 2.1fr 1fr;
+    }
+
+    &[data-count="3"] {
+      grid-template-columns: 2.1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+
+      button:first-child {
+        grid-row: 1 / -1;
+      }
+    }
+
+    button {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius);
+      background: none;
+      overflow: hidden;
+      cursor: zoom-in;
+
+      // The first photo of each stop is a window onto the room.
+      &:first-child {
+        border-top-left-radius: min(14rem, 22vw);
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:hover img {
+        transform: scale(1.04);
+      }
     }
   }
-  .title_left {
-    width: 46%;
-    padding: 0rem 1rem;
-    font-size: 1.6rem;
-    background-image: url("../../../assets/infra_title_bod.svg");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    top: -5rem;
-    z-index: -10;
+
+  &__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1.5rem clamp(2rem, 4vw, 4rem);
+    padding-top: 2rem;
+
+    h2 {
+      margin-bottom: 0.75rem;
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
   }
+}
 
-  @media only screen and (max-width: 600px) {
+.campus-film {
+  display: grid;
+  gap: 2.5rem;
 
-    &_box {
-      margin-block: 6.5rem;
-  
-      &-content {
-        overflow: hidden;
-        // border-radius: 0 20px 0 20px;
-  
-        img {
-          width: 100%;
-          margin-bottom: 1rem;
+  .video {
+    max-width: 64rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .walk {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__nav {
+      top: 5rem;
+      z-index: 5;
+      margin-inline: calc(var(--gutter) * -1);
+      background: var(--white);
+
+      ul {
+        display: flex;
+        gap: 1.5rem;
+        padding: 0 var(--gutter);
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::before,
+        &::after {
+          display: none;
         }
       }
-  
-      &-text {
-        padding: 2rem !important;
+
+      a {
+        height: 3rem;
+        white-space: nowrap;
+
+        &[aria-current] {
+          box-shadow: inset 0 -3px var(--marigold);
+        }
       }
     }
+  }
 
-
-
-
-
-    .title_right {
-      width: 63%;
-     
-      font-size: 1.2rem;
-
-      top: -3.8rem;
-     
-    }
-    .title_left {
-      width: 63%;
-     
-      font-size: 1.2rem;
-
-      top: -3.8rem;
-     
-    }
-
+  .stop {
+    scroll-margin-top: 9.5rem;
   }
 }
 
-.infra_img-left {
-  float: left;
-  padding-right: 2rem;
-}
-.infra_img-right {
-  float: right;
-  padding-left: 2rem;
-}
+@media (max-width: 700px) {
+  .walk__nav {
+    top: 4.25rem;
+  }
 
-.infra_cor {
-  width: 4rem;
-}
-
-.br_cor {
-  bottom: 100;
-  right: 0;
-}
-.bl_cor {
-  bottom: 100;
-  left: 0;
-}
-
-
-.mbn1{
-  margin-bottom: -1rem;
+  .stop__text {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

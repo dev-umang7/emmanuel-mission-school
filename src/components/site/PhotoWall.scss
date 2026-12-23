@@ -1,0 +1,84 @@
+.wall {
+  display: grid;
+  grid-template-columns: var(--template, repeat(var(--columns), minmax(0, 1fr)));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  align-items: start;
+
+  ul {
+    display: grid;
+    gap: inherit;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  img {
+    width: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  // The same three shapes in a different order, so columns end level.
+  &:not([data-whole]) {
+    li:nth-child(3n + 1) img,
+    ul:nth-child(even) li:nth-child(3n) img {
+      aspect-ratio: 4 / 3;
+    }
+
+    li:nth-child(3n + 2) img,
+    ul:nth-child(even) li:nth-child(3n + 1) img {
+      aspect-ratio: 4 / 5;
+    }
+
+    li:nth-child(3n) img,
+    ul:nth-child(even) li:nth-child(3n + 2) img {
+      aspect-ratio: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: repeat(min(2, var(--columns)), minmax(0, 1fr));
+  }
+}
+
+// Alternate columns drift against each other while the wall scrolls past.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    .wall[data-drift] {
+      view-timeline: --wall block;
+
+      ul {
+        animation: drift linear both;
+        animation-timeline: --wall;
+      }
+
+      ul:nth-child(even) {
+        --drift: 3.5rem;
+      }
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateY(var(--drift, -1.5rem));
+      }
+      to {
+        transform: translateY(calc(var(--drift, -1.5rem) * -1));
+      }
+    }
+  }
+}

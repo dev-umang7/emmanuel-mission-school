@@ -1,0 +1,123 @@
+// The hero again, after dark.
+.site-footer {
+  position: relative;
+  padding-top: clamp(4rem, 8vw, 7rem);
+  background: linear-gradient(#0d0f2e, #262a63 62%);
+  color: var(--night-text);
+  overflow: hidden;
+
+  &__motto {
+    position: relative;
+    text-align: center;
+    font-family: var(--display);
+    font-size: clamp(3rem, 11vw, 11.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: #cdd4ff;
+  }
+
+  &__campus {
+    position: relative;
+    width: max(100%, 60rem);
+    left: 50%;
+    margin-top: -3.4vw;
+    transform: translateX(-50%);
+
+    img {
+      width: 100%;
+      height: auto;
+      filter: brightness(0.42) saturate(0.7);
+    }
+
+    // Moonlight over the whole building, lamplight along the arcade.
+    span {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(34% 26% at 50% 54%, rgba(255, 178, 84, 0.75), transparent),
+        radial-gradient(9% 34% at 22.5% 52%, rgba(255, 178, 84, 0.55), transparent),
+        radial-gradient(9% 34% at 77.5% 52%, rgba(255, 178, 84, 0.55), transparent),
+        rgba(38, 42, 110, 0.5);
+      mask-size: 100% 100%;
+      -webkit-mask-size: 100% 100%;
+    }
+  }
+
+  &__ground {
+    position: relative;
+    margin-top: -4rem;
+    padding-block: 5rem 1.5rem;
+    background: linear-gradient(transparent, #0d1f24 4rem);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 1.5fr auto;
+    gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  }
+
+  &__school {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+
+    img {
+      flex: none;
+      width: 5rem;
+      height: 5rem;
+    }
+
+    strong {
+      display: block;
+      color: var(--white);
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+  }
+
+  &__links {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-weight: 400;
+    line-height: 1.4;
+
+    &:hover {
+      color: var(--marigold);
+    }
+  }
+
+  &__social a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  &__legal {
+    margin-top: 3rem;
+    font-size: 1rem;
+    color: #a9b3cf;
+  }
+
+  @media (max-width: 1000px) {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__contact a,
+    &__links a {
+      padding-block: 0.55rem;
+    }
+  }
+}

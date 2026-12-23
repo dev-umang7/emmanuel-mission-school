@@ -1,9 +1,11 @@
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem;
 
-.ECalender{
-  color: black;
-
-   @media only screen and (max-width: 600px) {
-   
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
   }
 }
-  

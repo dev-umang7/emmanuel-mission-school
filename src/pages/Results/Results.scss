@@ -1,7 +1,17 @@
-.Results {
-  color: black;
-  background-image: var(--sc_lg_light-blue);
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 3.5rem clamp(2.5rem, 7vw, 7rem);
 
-  @media only screen and (max-width: 600px) {
+  &__rate {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--indigo);
+  }
+
+  td,
+  th {
+    vertical-align: baseline;
   }
 }
