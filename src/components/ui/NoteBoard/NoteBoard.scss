@@ -1,0 +1,50 @@
+.noteboard {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--sc_blue);
+
+  &_content {
+    padding: 1.2rem;
+    max-height: 15rem;
+    min-height: 15rem;
+
+    overflow-y: scroll;
+
+    h4 {
+      color: var(--sc_blue);
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.4;
+      font-weight: 600;
+      color: #2e2e2e;
+    }
+
+    &::-webkit-scrollbar {
+      background-color: #eee;
+      width: 6px;
+      border-radius: 25px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #949494;
+    }
+  }
+
+  &_title {
+    background-color: var(--sc_blue);
+
+    color: var(--sc_white);
+    padding: 0.4rem 0rem;
+    font-size: 1.3rem;
+  }
+
+  &_para {
+    padding: 0.8rem;
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}

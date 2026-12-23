@@ -1,0 +1,29 @@
+.footer {
+  background-color: var(--sc_ter);
+  overflow: hidden;
+  z-index: 300;
+
+  
+  &_logo-img {
+    width: 50%;
+    margin-top: -1rem;
+    padding: 1rem 1rem;
+  }
+
+  &_info-icon {
+    width: 6rem;
+    padding: 0 1.2rem;
+  }
+  &_info-text {
+    padding: 0 1.2rem;
+    border-left: 2px solid var(--sc_black);
+    color: black;
+  }
+
+  &_bottom {
+    padding: 0.6rem;
+    width: 100%;
+    background-color: var(--sc_dark-blue);
+    color: var(--sc_white);
+  }
+}

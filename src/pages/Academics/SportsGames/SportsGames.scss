@@ -1,0 +1,141 @@
+.sports-reveal-section{
+  background: linear-gradient(to bottom, #ffffff,#DBE7FAF2, #A4C3F3DF,#3379E3B8);
+
+  p{
+    font-weight: 500;
+    max-width: 750px;
+  }
+}
+
+.block-wrapper {
+  position: relative;
+  margin-bottom: 40px; 
+  width: 100%;
+}
+
+.top-box{
+  background-color: #3379E3;
+  border-radius: 128.5px 128.5px 128.5px 0;
+  border: 1px solid #3379E3;
+
+  h4{
+    margin: 0;
+  }
+}
+
+.bottom-box{
+  background-color: #3379E3;
+  border-radius: 128.5px 0 128.5px 128.5px;
+  border: 1px solid #3379E3;
+
+  h4{
+    margin: 0;
+  }
+}
+
+.box1{
+  background-color: #0F5BB3;
+  border-radius: 0 128.5px 0 128.5px;
+  border: 1px solid #0F5BB3;
+
+  h4{
+    margin: 0;
+  }
+}
+
+.box2{
+  background-color: #3379E3;
+  border-radius: 128.5px 0 128.5px 0;
+  border: 1px solid #3379E3;
+
+  h4{
+    margin: 0;
+  }
+}
+
+.game-block {
+  padding: 20px;
+  position: relative;
+  color: white;
+  text-align: center;
+  z-index: 1; 
+}
+
+.connector-line {
+  position: absolute;
+  width: 2px;
+  height: 50%;
+  background-color: #0073e6;
+  top: 100%; 
+  z-index: -1;
+}
+
+.connector-line.left {
+  left: 0; 
+}
+
+.connector-line.right {
+  right: 0; 
+}
+
+.athetics-section{
+  background-color: #3379E326;
+}
+
+.athetics-content{
+  text-align: center;
+  max-width: 808px;
+
+  h4{
+    margin: 0;
+  }
+}
+
+.races-timeline{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.race-box {
+  background-color: #0056b3;
+  color: white;
+  padding: 10px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 152px;
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* Horizontal line between boxes */
+.line {
+  width: 40px;
+  height: 2px;
+  background-color: #333;
+}
+
+.sports-achievement-section{
+  margin: 2rem 0rem;
+}
+.achievement-card{
+  background-color: #0F5BB3;
+  padding: 3rem 0rem;
+}
+
+.bottom-content{
+  font-weight: 600;
+  max-width: 880px;
+  padding: 0 3rem;
+}
+
+@media (max-width: 576px){
+
+  .race-box {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    width: 20%;
+  }
+}
+
+

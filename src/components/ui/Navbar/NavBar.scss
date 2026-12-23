@@ -1,0 +1,62 @@
+.navbar {
+  &_tab {
+    background-color: var(--sc_blue);
+    border-radius: 50px;
+
+    &-link {
+      color: var(--sc_white);
+      padding: 0.5rem 1rem;
+      font-size: 1.1rem;
+    }
+
+    &-link:hover {
+      // background-color: var(--sc_dark-blue);
+      // color: var(--sc_white);
+    }
+
+    &_sublink {
+      background-color: var(--sc_blue);
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    display: none;
+  }
+}
+
+.parentNav {
+  // margin-top: 1rem;
+}
+
+.parentNav:hover .childNav {
+  display: block;
+}
+
+.childbox {
+  width: 15rem;
+  // bottom: 0%;
+  z-index: 200;
+  margin-top: 0rem;
+
+  // margin-top: .5rem;
+}
+
+.childNav {
+  background-color: var(--sc_lblue);
+  padding: 0.5rem 1rem;
+  // margin-top: .2rem;
+  display: none;
+}
+
+.childNav:hover {
+  background-color: #eee;
+  color: black;
+}
+
+.activetablink {
+  background-color: #eeeeee;
+  border-radius: 50px;
+  li {
+    color: black !important;
+  }
+}

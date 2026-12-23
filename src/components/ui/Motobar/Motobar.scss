@@ -1,0 +1,37 @@
+.motobar {
+  padding: 1.1rem 0rem;
+  width: 100%;
+  color: var(--sc_blue);
+  background-image: url("./../../../assets/motobar_bg2.svg");
+  background-size: cover;
+  background-repeat: none !important;
+
+  h2 {
+    padding: 0;
+    margin: 0;
+    font-size: 2.5rem;
+  }
+
+  &_dot {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background-color: var(--sc_light-blue);
+  }
+
+  @media only screen and (max-width: 600px) {
+    background-image: url("./../../../assets/motobar_bg2.svg");
+    background-size: contain;
+    background-size: 40rem;
+    background-repeat: no-repeat;
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    &_dot {
+      width: 0.8rem;
+      height: 0.8rem;
+    }
+  }
+}

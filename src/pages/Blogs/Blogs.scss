@@ -1,0 +1,48 @@
+.Blogs {
+  color: black;
+
+  &_box {
+    max-height: 50rem !important;
+    background-image: url("../../assets/blog_bg.svg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    // overflow: hidden;
+    // overflow-y: scroll;
+    
+    padding: 10rem 0;
+    padding: 10rem;
+  }
+
+  &_box::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  .blog_desc .blogcard_img {
+    border-radius: 10px;
+  }
+  .blog_desc .blogcard_title {
+    background-color: white;
+    // border-radius: 10px;
+  }
+
+  @media only screen and (max-width: 600px) {
+    &_box {
+      background-size: 150rem;
+      padding: 2rem;
+    }
+  }
+}
+
+
+.blogs_board{
+  // background-color: red;
+  max-height: 40rem !important;
+  padding: 2rem;
+  overflow: hidden;
+  overflow-y: scroll;
+
+ 
+
+}

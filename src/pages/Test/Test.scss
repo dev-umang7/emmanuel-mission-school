@@ -1,0 +1,59 @@
+.Test {
+  color: black;
+}
+
+// .imgCont {
+//   display: flex;
+//   flex-grow: 1;
+//   flex-wrap: wrap;
+
+//   flex-direction: row;
+//   gap: 10px;
+// }
+
+// .galleryImg {
+//   width: 25%;
+//   height: auto;
+// }
+
+.newGalleryGrid {
+  display: flex;
+  // flex-direction: column;
+
+  .column {
+    width: 33%;
+
+    .subColumn {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 4px;
+      flex-direction: row;
+    }
+
+    .galleryImg {
+      width: 48%;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    flex-direction: column;
+
+    .column {
+      width: 100%;
+
+      .subColumn {
+        // display: flex;
+        // flex-wrap: wrap;
+        // justify-content: space-around;
+        // gap: 4px;
+        // flex-direction: row;
+      }
+
+      .galleryImg {
+        width: 48%;
+        // padding: 0.2rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+:root {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+
+  color-scheme: light dark;
+  color: rgba(23, 23, 23, 0.87);
+  background-color: #f9f9f9;
+
+  /* Colors */
+  --sc_blue: rgba(15, 91, 179, 1);
+  --sc_dark-blue: rgba(15, 91, 179, 1);
+  --sc_light-blue: #8082d8;
+  --sc_lblue:  rgba(51, 121, 227, 0.85);
+  --sc_ter: rgba(51, 121, 227, 0.15);
+  --sc_lg_light-blue: linear-gradient(
+    rgba(51, 121, 227, 0.72),
+    rgba(255, 255, 255, 1)
+  );
+
+  --sc_bg: rgba(51, 121, 227, 0.15);
+  --sc_bg-nb: rgba(51, 121, 227, 0.85);
+  --sc-text-blue: rgba(62, 64, 148, 1);
+
+  /* Grey Scale */
+  --sc_black: #000000;
+  --sc_white: #ffffff;
+
+  /* Typography */
+  --body_font-size: 1rem;
+  --body_line-height: 1.6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

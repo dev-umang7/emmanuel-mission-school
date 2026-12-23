@@ -1,0 +1,19 @@
+.e_card {
+  padding: 1rem;
+
+  &-thumbnail {
+    margin-bottom: 0.2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+    box-shadow: 5px 8px 5px 1px rgba(18, 18, 18, 0.279);
+  }
+  &-title {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    // color: var(--sc_black);
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}

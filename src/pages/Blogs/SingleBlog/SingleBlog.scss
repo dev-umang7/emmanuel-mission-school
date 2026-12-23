@@ -1,0 +1,31 @@
+.SingleBlog {
+  color: black;
+  padding-inline: 1rem;
+
+  img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}
+
+table {
+
+  
+}
+
+td {
+  padding: 0.6rem;
+  padding-inline: 1rem;
+  width: 40%;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #eeeeee;
+}
+tbody tr:nth-child(1) {
+  background-color: #eeeeee;
+  text-align: center;
+}

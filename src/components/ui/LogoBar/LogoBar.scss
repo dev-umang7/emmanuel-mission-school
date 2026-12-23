@@ -1,0 +1,43 @@
+.logobar {
+  // background-color: var(--sc_ter);
+  background-color: var(--sc_bg);
+  width: 100%;
+  padding: 2rem 0;
+}
+
+.contact_subview {
+  background-color: var(--sc_lblue);
+  color: white;
+  padding: 1rem;
+  border-radius: 5px;
+  // z-index: -1;
+  margin-top: -1rem;
+
+  a {
+    color: white;
+  }
+}
+
+.logobar_logo {
+  width: 22rem;
+  margin-left: -4rem;
+  margin-top: -2rem;
+}
+
+@media only screen and (max-width: 600px) {
+  .logobar_logo {
+    width: 14rem;
+    margin-left: -2rem;
+    margin-top: 2rem;
+  }
+
+
+  .mdn{
+   display: none;
+  }
+
+
+  .mdb {
+    display: block;
+  }
+}

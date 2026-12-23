@@ -1,0 +1,20 @@
+.ac_card {
+  padding: 1rem;
+  
+  &-icon {
+    margin-bottom: 1rem;
+  }
+  &-title {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    // color: var(--sc_dark-blue);
+  }
+  &-para {
+    margin-bottom: 1.5rem;
+  }
+  &-btn {
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}

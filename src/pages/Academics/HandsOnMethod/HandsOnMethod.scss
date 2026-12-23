@@ -1,0 +1,277 @@
+.quote-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+
+.title-box {
+  background-color: white;
+  color: black;
+  border: 2px solid #000000;
+  border-bottom: none;
+  max-width: 650px;
+  text-align: center;
+  padding: 20px 35px;
+  font-weight: bold;
+  font-size: 24px;
+  border-radius: 20px 20px 0 0;
+}
+
+
+.quote-container {
+  position: relative;
+  padding: 2.5rem;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-align: center;
+  border: 1px solid transparent;
+  font-weight: 600;
+
+  // Corner lines - top-left corner
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    background-color: black;
+  }
+
+  &:before {
+    top: -50px;
+    left: 0;
+    width: 1px;
+    height: 185px;
+  }
+
+  &:after {
+    top: 0px;
+    left: -50px;
+    width: 185px;
+    height: 1px;
+  }
+
+  // Corner lines - bottom-right corner
+  p:before,
+  p:after {
+    content: "";
+    position: absolute;
+    background-color: black;
+  }
+
+  p:before {
+    bottom: -48px;
+    right: 0;
+    width: 1px;
+    height: 185px;
+  }
+
+  p:after {
+    bottom: 0;
+    right: -48px;
+    width: 185px;
+    height: 1px;
+  }
+}
+
+.container {
+  padding: 2rem 3rem;
+}
+
+.gradient-bt {
+  background: linear-gradient(
+    to bottom,
+    #3379e3b8,
+    #a4c3f3df,
+    #dbe7faf2,
+    #ffffff
+  );
+}
+
+.three-pillars-content {
+  display: flex;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.three-pillars-text {
+  flex: 1;
+  background-color: #e3e9ff;
+  padding: 20px;
+  border-radius: 20px 0 0 20px;
+  text-align: center;
+}
+
+.three-pillars-text ul {
+  padding-left: 0;
+  text-align: center;
+}
+
+.three-pillars-text ul li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.three-pillars-text ul li::before {
+  content: "•";
+  margin-right: 8px;
+}
+
+.three-pillars-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  background-color: #0055b7;
+  padding: 50px;
+  border-radius: 0px 20px 20px 0px;
+}
+
+.three-pillars-image img {
+  max-width: 100%;
+}
+
+.gradient-tb {
+  background: linear-gradient(to bottom, #ffffff, #e0ebfb);
+}
+
+.image-gallery {
+  display: flex;
+  background: #e0ebfb;
+  gap: 30px;
+}
+
+.image-item {
+  overflow: hidden;
+}
+
+.image-item img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+//
+.flowchart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+/* Row layout for the top and bottom pairs of boxes */
+.row {
+  display: flex;
+  width: 100%;
+  position: relative;
+  align-items: center;
+}
+
+/* Styling individual boxes */
+.box,
+.box-center {
+  background-color: #3379e3;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
+  position: relative;
+}
+
+/* Center box styling */
+.box-center {
+  width: 100%;
+  max-width: 915px;
+}
+
+/* Top horizontal line connecting the first two boxes */
+.top-row::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background-color: #333;
+  z-index: -1;
+}
+
+/* Vertical lines connecting top row with the center box */
+.box-center::before,
+.box-center::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 180px;
+  background-color: #333;
+  z-index: -1;
+}
+
+.box-center::before {
+  top: -40px; /* Line going upwards */
+  left: 16%; /* Position for left line */
+}
+
+.box-center::after {
+  top: -40px; /* Line going upwards */
+  right: 16%; /* Position for right line */
+}
+
+/* Bottom horizontal line connecting the last two boxes */
+.bottom-row::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background-color: #333;
+  z-index: -1;
+}
+
+/* Footer styling */
+.footer-text {
+  margin-top: 25px;
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .quote-container {
+    padding: 1rem;
+  }
+  .container {
+    padding: 1rem;
+  }
+
+  .flowchart {
+    gap: 20px;
+  }
+
+  .box {
+    max-width: 132px;
+    padding: 15px 8px;
+  }
+
+  .three-pillars-content {
+    flex-direction: column-reverse;
+  }
+
+  .three-pillars-text,
+  .three-pillars-image {
+    border-radius: 0;
+  }
+}

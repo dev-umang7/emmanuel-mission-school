@@ -1,0 +1,35 @@
+.blogcard {
+  // background-color: #efefef;
+  overflow: hidden;
+  border-radius: 10px;
+  &:hover {
+    // background-color: #efefef;
+  }
+  &_img {
+    box-shadow: 2px 2px 5px 5px #27272715;
+    height: 12rem;
+    overflow: hidden;
+  }
+
+  &_title {
+    padding: 1rem 0;
+    h4 {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      // color: var(--sc_black) !important;
+    }
+  }
+
+
+  @media only screen and (max-width: 600px) {
+    &_img {
+      box-shadow: 2px 2px 5px 5px #27272715;
+      height: 8rem;
+      overflow: hidden;
+    }
+  }
+}
+
+.hb20{
+  max-height: 10rem !important;
+}

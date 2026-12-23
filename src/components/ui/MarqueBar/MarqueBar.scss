@@ -1,0 +1,11 @@
+.marquebar {
+  padding: 0.5rem;
+  background-color: var(--sc_ter);
+
+  &_text {
+    color: var(--sc_black);
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}

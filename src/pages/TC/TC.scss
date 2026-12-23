@@ -1,0 +1,19 @@
+.TC {
+  color: black;
+  background-image: var(--sc_lg_light-blue);
+  z-index: -10;
+
+  &_search {
+    background-color: var(--sc_white);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 1rem;
+
+    &-input {
+      margin-block: 1rem;
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+  }
+}

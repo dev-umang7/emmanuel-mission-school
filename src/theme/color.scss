@@ -1,0 +1,61 @@
+.sc_col-blue {
+  color: var(--sc_blue);
+}
+
+.sc_col-light-blue {
+  color: var(--sc_light-blue);
+}
+
+.sc_bg-blue {
+  background-color: var(--sc_blue) !important;
+}
+
+.sc-bg-light-blue {
+  background-color: var(--sc_light-blue);
+}
+
+.wht {
+  color: var(--sc_white) !important;
+}
+.blk {
+  color: var(--sc_black) !important;
+}
+.bg_wht {
+  background-color: var(--sc_white);
+}
+.bg_blk {
+  background-color: var(--sc_white);
+}
+
+.sc_bg-lg {
+  background-image: var(--sc_lg_light-blue);
+}
+
+.lblue {
+  background-color: rgb(51, 121, 227, 0.15);
+}
+
+.nobg {
+  background-color: transparent;
+}
+
+.txt_blue {
+  color: var(--sc-text-blue);
+}
+
+.bg-lblue {
+  background: rgba(51, 121, 227, 0.15);
+}
+
+.bg-nblue {
+  background-color: var(--sc_bg-nb);
+}
+
+.em_g_to_top_bott {
+  background: linear-gradient(180deg, #e0ebfb 0%, #0f5bb3 100%);
+}
+
+// background-image: linear-gradient(
+//   rgba(51, 121, 227, 0.72),
+//   rgba(255, 255, 255, 1)
+// );

@@ -1,0 +1,143 @@
+.IndividualAttention {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.IndividualAttention__role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.IndividualAttention__content {
+  background-color: #0f5bb3;
+  color: white;
+  padding: 40px;
+  border-radius: 10px;
+  width: 100%;
+  // max-width: 800px;
+  text-align: center;
+}
+
+.title-box {
+  background-color: white;
+  color: black;
+  border: 2px solid #000000;
+  border-bottom: none;
+  max-width: 650px;
+  text-align: center;
+  padding: 20px 35px;
+  font-weight: bold;
+  font-size: 24px;
+  border-radius: 20px 20px 0 0;
+}
+
+// .image {
+//   max-width: 800px;
+// }
+
+.content {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 0px;
+}
+
+// .three-card-section {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   gap: 10px;
+
+//   .card {
+//     overflow: hidden;
+//   }
+// }
+
+.IndividualAttention_description {
+  padding: 1rem 8.5rem;
+  background-color: #3379e31d;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.gradient-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  // background: linear-gradient(to right, #ffffff, #3379e3b8);
+}
+
+.gradient-one{
+  background: linear-gradient(to right, #ffffff, #3379e3b8);
+}
+.gradient-two {
+  background: linear-gradient(to right, #3379e3b8, #ffffff);
+}
+
+/* Styling for text content */
+.text-content {
+  width: 50%;
+  padding: 20px;
+  color: #333;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Styling for image */
+.image-container {
+  width: 50%;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Image styling */
+.image-container img {
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .IndividualAttention__content {
+    max-width: 648px;
+  }
+  .title-box {
+    padding: 12px 24px;
+    font-size: 22px;
+  }
+  .IndividualAttention_description {
+    padding: 1rem 2.5rem;
+  }
+  .text-content {
+    padding: 8px;
+  }
+  .image-container {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .IndividualAttention {
+    margin: 5px 0;
+    padding: 20px;
+  }
+  .IndividualAttention__content {
+    max-width: 380px;
+    padding: 30px;
+  }
+  .title-box {
+    padding: 12px 14px;
+    font-size: 18px;
+  }
+  .gradient-card {
+    flex-direction: column-reverse;
+  }
+  .text-content {
+    width: 100%;
+  }
+  .image-container {
+    width: 100%;
+  }
+}

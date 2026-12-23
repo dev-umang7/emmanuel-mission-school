@@ -1,0 +1,25 @@
+// Default theme
+@import "@splidejs/react-splide/css";
+
+// or other themes
+@import "@splidejs/react-splide/css/skyblue";
+@import "@splidejs/react-splide/css/sea-green";
+
+// or only core styles
+@import "@splidejs/react-splide/css/core";
+
+.SliderBox {
+  color: black;
+
+  @media only screen and (max-width: 600px) {
+  }
+}
+
+.splide {
+  padding: 0 !important;
+}
+
+// .splide__arrow {
+//   opacity: 0;
+//   pointer-events: none;
+// }

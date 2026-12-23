@@ -1,0 +1,12 @@
+.welcomebar {
+  padding: 0rem 0;
+  background-color: var(--sc_ter);
+
+  @media only screen and (max-width: 600px) {
+    padding-block: 1rem;
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+  }
+}
